@@ -1,0 +1,15 @@
+boto3==1.44.23
+botocore==1.44.23
+et_xmlfile==2.0.0
+jmespath==1.1.0
+numpy==2.5.5
+openpyxl==3.1.5
+pandas==3.1.2
+psycopg==3.3.10
+psycopg-binary==3.3.10
+pyarrow==26.0.1
+python-dateutil==2.9.0.post0
+s3transfer==0.19.3
+six==1.17.0
+typing_extensions==4.16.0
+urllib3==2.8.0

@@ -1,0 +1,23 @@
+# Python environment
+.venv/
+__pycache__/
+*.pyc
+
+# Credentials and environment variables
+.env
+.env.*
+!.env.example
+.aws/
+
+# Source data and profiling outputs
+profiling/samples/
+profiling/reports/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+crash.log
