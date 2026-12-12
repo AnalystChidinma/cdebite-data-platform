@@ -21,3 +21,7 @@ profiling/reports/
 *.tfvars
 *.tfvars.json
 crash.log
+
+# Local development files
+.vscode/
+.DS_Store
