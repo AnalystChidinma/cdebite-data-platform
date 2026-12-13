@@ -1,0 +1,43 @@
+{
+	"Version": "2012-10-17",
+	"Statement": [
+		{
+			"Sid": "CDEBiteBucketPermissions",
+			"Effect": "Allow",
+			"Action": [
+				"s3:*"
+			],
+			"Resource": [
+				"arn:aws:s3:::cdebite-terraform-state",
+				"arn:aws:s3:::cdebite-s3-data-lake*"
+			]
+		},
+		{
+			"Sid": "CDEBiteTerraformStateObjectsPermissions",
+			"Effect": "Allow",
+			"Action": [
+				"s3:GetObject",
+				"s3:PutObject"
+			],
+			"Resource": "arn:aws:s3:::cdebite-terraform-state/*.tfstate"
+		},
+		{
+			"Sid": "CDEBiteTerraformLockFilePermissions",
+			"Effect": "Allow",
+			"Action": [
+				"s3:GetObject",
+				"s3:PutObject",
+				"s3:DeleteObject"
+			],
+			"Resource": "arn:aws:s3:::cdebite-terraform-state/*.tflock"
+		},
+		{
+			"Sid": "CDEBiteListBucketsPermissions",
+			"Effect": "Allow",
+			"Action": [
+				"s3:ListAllMyBuckets"
+			],
+			"Resource": "*"
+		}
+	]
+}

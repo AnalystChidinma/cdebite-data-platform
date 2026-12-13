@@ -13,15 +13,18 @@ __pycache__/
 profiling/samples/
 profiling/reports/
 
+
 # Terraform
-.terraform/
+**/.terraform/*
 *.tfstate
 *.tfstate.*
 *.tfplan
 *.tfvars
 *.tfvars.json
 crash.log
+crash.*.log
 
 # Local development files
 .vscode/
 .DS_Store
+
