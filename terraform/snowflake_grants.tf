@@ -50,7 +50,6 @@ resource "snowflake_grant_privileges_to_account_role" "ingestion_file_format_usa
   }
 }
 
-# on all tables in schema
 resource "snowflake_grant_privileges_to_account_role" "ingestion_raw_table_privileges" {
   privileges        = ["SELECT", "INSERT"]
   account_role_name = snowflake_account_role.cdebite_ingestion_role.name
@@ -131,5 +130,15 @@ resource "snowflake_grant_privileges_to_account_role" "dbt_raw_table_privileges"
       object_type_plural = "TABLES"
       in_schema          = snowflake_schema.raw.fully_qualified_name
     }
+  }
+
+}
+
+resource "snowflake_grant_privileges_to_account_role" "dbt_elementary_schema_privileges" {
+  account_role_name = snowflake_account_role.cdebite_dbt_role.name
+  privileges        = ["USAGE", "CREATE TABLE", "CREATE VIEW"]
+
+  on_schema {
+    schema_name = snowflake_schema.elementary.fully_qualified_name
   }
 }

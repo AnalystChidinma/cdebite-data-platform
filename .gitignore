@@ -1,20 +1,20 @@
-# Python environment
 .venv/
 __pycache__/
 *.pyc
+.venv-dbt
+.ven
 
-# Credentials and environment variables
 .env
 .env.*
 !.env.example
 .aws/
 
-# Source data and profiling outputs
+
 profiling/samples/
 profiling/reports/
 
 
-# Terraform
+
 **/.terraform/*
 *.tfstate
 *.tfstate.*
@@ -24,7 +24,19 @@ profiling/reports/
 crash.log
 crash.*.log
 
-# Local development files
+
 .vscode/
 .DS_Store
+
+target/
+dbt_packages/
+logs/
+
+edr_target/
+edr.log
+.venv-edr/
+!reports/elementary_report.html
+
+.user.yml
+
 
