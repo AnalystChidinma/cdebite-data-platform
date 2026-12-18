@@ -28,6 +28,12 @@ resource "snowflake_schema" "marts" {
   comment  = "Dimensional models for business analytics"
 }
 
+resource "snowflake_schema" "elementary" {
+  name     = "ELEMENTARY"
+  database = snowflake_database.cdebite_db.name
+  comment  = "Data observability, dbt execution metadata and test results"
+}
+
 resource "snowflake_warehouse" "cdebite_wh" {
   name                = "CDEBITE_WH"
   warehouse_type      = "STANDARD"
