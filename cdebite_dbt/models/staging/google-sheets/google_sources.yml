@@ -1,0 +1,17 @@
+version: 2
+
+sources:
+  - name: google_sheets
+    database: CDEBITE_DB
+    schema: RAW
+
+    tables:
+      - name: marketing_campaigns_promos
+       
+      - name: support_refunds_disputes
+        
+      - name: restaurant_commission_contracts
+       
+
+      - name: courier_shifts_incentives
+      

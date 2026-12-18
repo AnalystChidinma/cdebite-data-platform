@@ -1,0 +1,133 @@
+version: 2
+
+models:
+  - name: stg_postgres__users
+    description: >
+      Standardized customer records containing the latest
+      available version of each user.
+
+    columns:
+      - name: user_id
+        description: Unique identifier for each customer.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: email
+        description: Standardized customer email address.
+        data_tests:
+          - not_null
+
+      - name: signup_at
+        description: Timestamp when the customer registered.
+        data_tests:
+          - not_null
+
+      - name: updated_at
+        description: Timestamp of the latest source record update.
+        data_tests:
+          - not_null
+
+  - name: stg_postgres__restaurants
+    description: Latest standardized restaurant records.
+
+    columns:
+      - name: restaurant_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: restaurant_name
+        data_tests:
+          - not_null
+
+      - name: updated_at
+        data_tests:
+          - not_null
+
+  - name: stg_postgres__couriers
+    description: Standardized courier records from the latest snapshot.
+
+    columns:
+      - name: courier_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: vehicle_type
+        data_tests:
+          - not_null
+
+  - name: stg_postgres__orders
+    description: Latest standardized records for customer orders.
+
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: user_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_postgres__users')
+                field: user_id
+
+      - name: restaurant_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_postgres__restaurants')
+                field: restaurant_id
+
+      - name: courier_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_postgres__couriers')
+                field: courier_id
+
+      - name: updated_at
+        data_tests:
+          - not_null
+
+  - name: stg_postgres__order_items
+    description: Standardized order items from the latest snapshot.
+
+    columns:
+      - name: order_item_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_postgres__orders')
+                field: order_id
+
+  - name: stg_postgres__payments
+    description: Latest standardized payment transactions and attempts.
+
+    columns:
+      - name: payment_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_postgres__orders')
+                field: order_id
+
+      - name: updated_at
+        data_tests:
+          - not_null

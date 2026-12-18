@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: s3
+    database: CDEBITE_DB
+    schema: RAW
+
+    tables:
+      - name: app_events
+
+      - name: driver_gps_pings
+      

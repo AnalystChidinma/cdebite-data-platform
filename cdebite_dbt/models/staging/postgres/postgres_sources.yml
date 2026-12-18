@@ -1,0 +1,20 @@
+version: 2
+
+sources:
+  - name: postgres
+    database: CDEBITE_DB
+    schema: RAW
+
+    tables:
+      - name: users
+        
+      - name: restaurants
+        
+      - name: couriers
+        
+      - name: orders
+        
+      - name: order_items
+        
+      - name: payments
+       

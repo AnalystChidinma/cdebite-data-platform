@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: stg_s3__app_events
+    description: >
+      Standardized and deduplicated application events
+      representing customer interactions with CDEBite.
+
+    columns:
+      - name: event_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: event_name
+        data_tests:
+          - not_null
+
+      - name: event_timestamp
+        data_tests:
+          - not_null
+
+      - name: user_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_postgres__users')
+                field: user_id
+
+      - name: order_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_postgres__orders')
+                field: order_id
+
+      - name: restaurant_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_postgres__restaurants')
+                field: restaurant_id
+
+  - name: stg_s3__driver_gps_pings
+    description: >
+      Standardized and deduplicated GPS telemetry
+      representing courier locations and movement.
+
+    columns:
+      - name: ping_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: courier_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_postgres__couriers')
+                field: courier_id
+
+      - name: order_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_postgres__orders')
+                field: order_id
+
+      - name: ping_timestamp
+        data_tests:
+          - not_null
