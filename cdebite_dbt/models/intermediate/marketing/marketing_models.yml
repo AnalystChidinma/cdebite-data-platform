@@ -1,0 +1,63 @@
+version: 2
+
+models:
+  - name: int_app_session_funnel
+    description: >
+      Application events aggregated to the session grain
+      to support customer funnel analysis, observed conversion
+      and event completeness monitoring.
+
+    columns:
+      - name: session_id
+        description: Unique application session identifier.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: user_id
+        description: Customer associated with the session.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_postgres__users')
+                field: user_id
+
+      - name: order_id
+        description: Order associated with a converted session.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_postgres__orders')
+                field: order_id
+
+      - name: event_count
+        description: Total recorded events within the session.
+        data_tests:
+          - not_null
+
+      - name: session_duration_seconds
+        description: Duration between the first and last events.
+
+      - name: is_converted
+        description: Indicates whether an order placement was recorded.
+        data_tests:
+          - not_null
+
+      - name: is_complete_funnel
+        description: Indicates whether all funnel stages occurred in sequence.
+        data_tests:
+          - not_null
+
+      - name: furthest_observed_stage
+        description: Most advanced recorded stage of the application funnel.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - app_opened
+                  - restaurant_viewed
+                  - item_added
+                  - checkout_started
+                  - order_placed
+                  - unknown

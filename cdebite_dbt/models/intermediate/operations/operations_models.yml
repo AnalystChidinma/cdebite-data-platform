@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: int_gps_pings_aggregated_to_orders
+    description: >
+      Courier GPS observations aggregated to the order grain
+      to support delivery performance analysis, courier transit
+      analysis and telemetry coverage monitoring.
+
+    columns:
+      - name: order_id
+        description: Unique order identifier.
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_postgres__orders')
+                field: order_id
+
+      - name: gps_ping_count
+        description: Total GPS observations per order.
+        data_tests:
+          - not_null
+
+      - name: courier_count
+        description: Number of distinct couriers observed per order.
+
+      - name: delivering_ping_count
+        description: Number of GPS observations during delivery activity.
+        data_tests:
+          - not_null
+
+      - name: avg_speed_kmh
+        description: Average speed across all GPS observations.
+
+      - name: avg_transit_speed_kmh
+        description: Average recorded speed during delivery activity.
+
+      - name: gps_observation_minutes
+        description: Time between the first and last GPS observations.

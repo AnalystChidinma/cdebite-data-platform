@@ -1,0 +1,156 @@
+version: 2
+
+models:
+  - name: int_payments_aggregated_to_orders
+    description: >
+      Payment attempts, retries and payment amounts
+      aggregated to the order and currency grain.
+
+    columns:
+      - name: order_id
+        description: Unique order identifier under the EUR-only assumption.
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_postgres__orders')
+                field: order_id
+
+      - name: currency
+        description: Currency in which the payment was made.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['EUR']
+
+      - name: payment_attempt_count
+        data_tests:
+          - not_null
+
+      - name: successful_payment_amount
+        data_tests:
+          - not_null
+
+  - name: int_refunds_aggregated_to_orders
+    description: >
+      Support tickets, approved refunds and pending
+      refunds aggregated to the order grain.
+
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_postgres__orders')
+                field: order_id
+              config:
+                severity: warn
+
+      - name: support_ticket_count
+        data_tests:
+          - not_null
+
+      - name: approved_refund_amount
+        data_tests:
+          - not_null
+
+      - name: pending_refund_amount
+        data_tests:
+          - not_null
+
+  - name: int_orders_with_commissions
+    description: >
+      Matches each order with the restaurant commission rate
+      that was valid on the date the order was placed.
+      Calculates the estimated commission amount using
+      the order subtotal and the applicable commission rate.
+
+    columns:
+      - name: order_id
+        description: Unique order identifier.
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_postgres__orders')
+                field: order_id
+
+      - name: contract_id
+        description: Commission contract applicable to the order.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_google_sheets__restaurant_commission_contracts')
+                field: contract_id
+
+      - name: commission_pct
+        description: Applicable restaurant commission percentage.
+        data_tests:
+          - not_null
+
+      - name: commission_amount
+        description: Estimated commission calculated on the order subtotal.
+        data_tests:
+          - not_null
+
+      - name: has_matching_contract
+        description: Indicates whether an applicable contract was found.
+        data_tests:
+          - not_null
+
+  - name: int_orders_with_courier_costs
+    description: >
+      Matches orders to the courier shifts during which they
+      were delivered. Calculates the estimated courier labour
+      cost per order by dividing the total shift labour cost
+      equally among all matched delivered orders within that
+      shift. Also identifies whether an order has a matching
+      courier shift.
+
+    columns:
+      - name: order_id
+        description: Unique order identifier.
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_postgres__orders')
+                field: order_id
+
+      - name: shift_id
+        description: Recorded shift associated with the delivered order.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_google_sheets__courier_shifts_incentives')
+                field: shift_id
+
+      - name: allocated_labour_cost
+        description: >
+          Estimated labour cost allocated from the matched
+          courier shift. Null when allocation is unavailable.
+
+      - name: shift_coverage_status
+        description: Classification of order-to-shift coverage.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - matched_shift
+                  - outside_recorded_shift_hours
+                  - no_shift_on_pickup_date
+                  - no_courier_shift_records
+                  - not_delivered
+
+      - name: has_allocated_labour_cost
+        description: Indicates whether a shift was matched for allocation.
+        data_tests:
+          - not_null
