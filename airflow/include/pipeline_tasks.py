@@ -132,18 +132,20 @@ def get_snowflake_connection():
 
 # snowflake loading
 def execute_sql_file(filename):
-    """Execute Snowflake loading statements."""
+    """Executing loading into snowflake"""
 
     sql_path = SQL_DIR / filename
 
     logger.info("Executing SQL script: %s", sql_path)
 
-    with get_snowflake_connection() as connection:
-        with sql_path.open("r", encoding="utf-8") as sql_file:
-            for cursor in connection.execute_stream(sql_file):
-                logger.info("Query ID: %s", cursor.sfqid)
+    with (
+        get_snowflake_connection() as connection,
+        sql_path.open("r", encoding="utf-8") as sql_file,
+    ):
+        for cursor in connection.execute_stream(sql_file):
+            logger.info("Query ID: %s", cursor.sfqid)
 
-                if cursor.description:
+            if cursor.description:
                     logger.info(
                         "Query result: %s",
                         cursor.fetchall(),
