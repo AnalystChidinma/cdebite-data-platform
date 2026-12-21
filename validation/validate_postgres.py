@@ -3,7 +3,7 @@ from io import BytesIO
 import boto3
 import pyarrow.parquet as pq
 
-from ingestion.test_postgres_to_s3 import DESTINATION_BUCKET, TABLES
+from ingestion.postgres_to_s3 import DESTINATION_BUCKET, TABLES
 
 session = boto3.Session(
     profile_name="cdebite-ingestion",
