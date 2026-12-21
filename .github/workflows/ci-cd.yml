@@ -65,5 +65,7 @@ jobs:
           file: ./Dockerfile
           push: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
           tags: |
-            ${{ vars.DOCKERHUB_IMAGE }}:latest
-            ${{ vars.DOCKERHUB_IMAGE }}:${{ github.sha }}
+            tags: |
+              ${{ secrets.DOCKERHUB_USERNAME }}/cdebite-airflow:latest
+              ${{ secrets.DOCKERHUB_USERNAME }}/cdebite-airflow:${{ github.sha }}
+            
