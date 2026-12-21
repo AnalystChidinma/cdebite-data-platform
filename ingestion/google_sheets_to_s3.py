@@ -1,17 +1,13 @@
 
 import logging
+from datetime import UTC, datetime
+
 import boto3
 import gspread
 import pandas as pd
-
-from datetime import datetime, timezone
 from google.oauth2.service_account import Credentials
 
-from ingestion.utils.aws_utils import (
-    get_ssm_json_parameter,
-    upload_parquet_to_s3
-)
-
+from ingestion.utils.aws_utils import get_ssm_json_parameter, upload_parquet_to_s3
 
 logger = logging.getLogger(__name__)
 
@@ -112,8 +108,8 @@ def ingest_google_sheets(ssm_client, s3_client, batch_date):
                 object_key
             )
 
-    except Exception as e:
-        logger.exception(f"Google Sheets ingestion failed: {e}")
+    except Exception:
+        logger.exception("Google Sheets ingestion failed")
         raise
 
     logger.info("Google Sheets ingestion completed successfully")
@@ -136,7 +132,7 @@ if __name__ == "__main__":
     ssm_client = session.client("ssm")
     s3_client = session.client("s3")
 
-    batch_date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    batch_date = datetime.now(UTC).strftime("%Y-%m-%d")
 
     ingest_google_sheets(
         ssm_client,

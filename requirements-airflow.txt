@@ -1,0 +1,17 @@
+# Airflow providers
+apache-airflow-providers-amazon==9.14.0
+apache-airflow-providers-postgres==6.3.0
+apache-airflow-providers-snowflake==6.5.4
+apache-airflow-providers-smtp==2.2.1
+apache-airflow-providers-standard==1.8.0
+apache-airflow-providers-common-sql==1.28.1
+
+boto3==1.40.18
+
+pandas==2.1.4
+pyarrow==18.1.0
+
+psycopg[binary]==3.3.10
+
+gspread==6.2.1
+google-auth==2.40.3

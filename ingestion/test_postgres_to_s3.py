@@ -1,15 +1,11 @@
 
+from datetime import UTC, datetime
+
 import boto3
-import psycopg2
 import pandas as pd
+import psycopg2
 
-from datetime import datetime, timezone
-
-from ingestion.utils.aws_utils import (
-    get_ssm_json_parameter,
-    upload_parquet_to_s3
-)
-
+from ingestion.utils.aws_utils import get_ssm_json_parameter, upload_parquet_to_s3
 
 SOURCE_SCHEMA = "cde_capstone_project"
 DESTINATION_BUCKET = "cdebite-s3-data-lake"
@@ -99,15 +95,15 @@ if __name__ == "__main__":
     ssm_client = source_session.client("ssm")
     s3_client = destination_session.client("s3")
 
-    ingestion_date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    ingestion_date = datetime.now(UTC).strftime("%Y-%m-%d")
 
     # Full-load execution
     # start_date = None
     # end_date = None
     
     # Incremental-load execution
-    start_date = datetime(2026, 10, 15, tzinfo=timezone.utc)
-    end_date = datetime(2026, 10, 16, tzinfo=timezone.utc)
+    start_date = datetime(2026, 10, 15, tzinfo=UTC)
+    end_date = datetime(2026, 10, 16, tzinfo=UTC)
 
     if (start_date is None) != (end_date is None):
         raise ValueError("Both start_date and end_date must be provided.")

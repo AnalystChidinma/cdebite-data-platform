@@ -39,4 +39,17 @@ edr.log
 
 .user.yml
 
+*.pem
+*.p8
+*.key
+*service-account*.json
+*service_account*.json
+credentials.json
+
+
+secrets/
+
+
+.venv*/
+.ruff_cache/
 
