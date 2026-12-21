@@ -1,16 +1,12 @@
 
 import logging
+from datetime import UTC, datetime
+
 import boto3
-import psycopg2
 import pandas as pd
+import psycopg2
 
-from datetime import datetime, timezone
-
-from ingestion.utils.aws_utils import (
-    get_ssm_json_parameter,
-    upload_parquet_to_s3
-)
-
+from ingestion.utils.aws_utils import get_ssm_json_parameter, upload_parquet_to_s3
 
 logger = logging.getLogger(__name__)
 
@@ -68,8 +64,11 @@ def extract_table(
 
     params = None
 
-    if table_name in INCREMENTAL_TABLES:
-        if start_date is not None and end_date is not None:
+    if (
+    table_name in INCREMENTAL_TABLES
+    and start_date is not None
+    and end_date is not None
+        ):
 
             query += """
                 WHERE updated_at >= %s
@@ -208,8 +207,8 @@ if __name__ == "__main__":
     s3_client = destination_session.client("s3")
 
     # Incremental-load execution
-    start_date = datetime(2026, 10, 15, tzinfo=timezone.utc)
-    end_date = datetime(2026, 10, 16, tzinfo=timezone.utc)
+    start_date = datetime(2026, 10, 15, tzinfo=UTC)
+    end_date = datetime(2026, 10, 16, tzinfo=UTC)
 
     ingest_postgres(
         ssm_client,

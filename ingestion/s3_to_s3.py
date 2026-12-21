@@ -1,4 +1,5 @@
 import logging
+
 import boto3
 
 logger = logging.getLogger(__name__)
@@ -129,8 +130,8 @@ def ingest_s3(source_client, destination_client):
                 skipped
             )
 
-    except Exception as e:
-        logger.exception(f"S3 ingestion failed: {e}")
+    except Exception:
+        logger.exception("S3 ingestion failed")
         raise
 
     logger.info("S3 ingestion completed successfully")
