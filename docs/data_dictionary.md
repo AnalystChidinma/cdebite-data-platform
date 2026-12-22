@@ -1,350 +1,259 @@
 # CDEBite Data Dictionary
 
-**Date:** 12 December 2026
+## 1. Overview
 
-## 1. Introduction
+This document describes the 12 source datasets used in the CDEBite data platform, including their columns, data types, keys and descriptions.
 
-Following the source profiling exercise, I prepared this data dictionary to document the columns, data types, keys and meaning of each field across the three source systems.
+**Data sources:** Supabase PostgreSQL, AWS S3 and Google Sheets.
 
-The document covers 12 datasets from Supabase PostgreSQL, AWS S3 and Google Sheets.
+**Key definitions:**
 
-### Key Definitions
-
-- **PK:** Primary key defined in the source database.
-- **FK:** Foreign key defined in the source database.
-- **UK:** Unique key.
-- **CK:** Candidate key identified during profiling.
-- **RK:** Reference key used to relate datasets across sources.
-- **—:** No key identified.
-
-For PostgreSQL, nullability is based on the database schema. For S3 and Google Sheets, missing values and candidate keys are based on the profiling results.
+- PK – Primary Key
+- FK – Foreign Key
+- UK – Unique Key
+- CK – Candidate Key
+- RK – Reference Key
+- — – No key
 
 ## 2. Supabase PostgreSQL
 
-**Schema:** `cde_capstone_project`
+**Schema:** = cde_capstone_project
 
-### 2.1 users
+### a. users
 
-Contains information about registered customers.
-
-**Grain:** One row per user.
+Grain: One row per customer.
 
 | Column | Data type | Nullable | Key | Description |
 |---|---|---|---|---|
-| user_id | UUID | No | PK | Unique identifier for each user |
-| full_name | VARCHAR | No | — | Full name of the user |
-| email | VARCHAR | No | UK | User's email address |
-| phone_number | VARCHAR | Yes | — | User's phone number |
-| city | VARCHAR | No | — | City associated with the user |
-| signup_at | TIMESTAMPTZ | No | — | Date and time the user registered |
-| account_status | VARCHAR | No | — | Current status of the user account |
-| updated_at | TIMESTAMPTZ | No | — | Date and time the record was last updated |
+| user_id | UUID | No | PK | Customer ID |
+| full_name | VARCHAR | No | — | Customer name |
+| email | VARCHAR | No | UK | Email address |
+| phone_number | VARCHAR | Yes | — | Phone number |
+| city | VARCHAR | No | — | Customer city |
+| signup_at | TIMESTAMPTZ | No | — | Registration timestamp |
+| account_status | VARCHAR | No | — | Account status |
+| updated_at | TIMESTAMPTZ | No | — | Last update |
 
-### 2.2 restaurants
+### b. restaurants
 
-Contains information about restaurants operating on the platform.
-
-**Grain:** One row per restaurant.
+Grain: One row per restaurant.
 
 | Column | Data type | Nullable | Key | Description |
 |---|---|---|---|---|
-| restaurant_id | UUID | No | PK | Unique identifier for each restaurant |
-| restaurant_name | VARCHAR | No | — | Name of the restaurant |
-| cuisine_type | VARCHAR | No | — | Type of cuisine offered |
-| city | VARCHAR | No | — | City where the restaurant operates |
-| street_address | TEXT | No | — | Restaurant street address |
-| latitude | NUMERIC | Yes | — | Latitude of the restaurant |
-| longitude | NUMERIC | Yes | — | Longitude of the restaurant |
-| avg_prep_time_mins | INTEGER | Yes | — | Average food preparation time in minutes |
-| is_active | BOOLEAN | No | — | Indicates whether the restaurant is active |
-| created_at | TIMESTAMPTZ | No | — | Date and time the record was created |
-| updated_at | TIMESTAMPTZ | No | — | Date and time the record was last updated |
+| restaurant_id | UUID | No | PK | Restaurant ID |
+| restaurant_name | VARCHAR | No | — | Restaurant name |
+| cuisine_type | VARCHAR | No | — | Cuisine category |
+| city | VARCHAR | No | — | Restaurant city |
+| street_address | TEXT | No | — | Street address |
+| latitude | NUMERIC | Yes | — | Location latitude |
+| longitude | NUMERIC | Yes | — | Location longitude |
+| avg_prep_time_mins | INTEGER | Yes | — | Average preparation time |
+| is_active | BOOLEAN | No | — | Active status |
+| created_at | TIMESTAMPTZ | No | — | Creation timestamp |
+| updated_at | TIMESTAMPTZ | No | — | Last update |
 
-### 2.3 couriers
+### c. couriers
 
-Contains information about couriers responsible for delivering orders.
-
-**Grain:** One row per courier.
+Grain: One row per courier.
 
 | Column | Data type | Nullable | Key | Description |
 |---|---|---|---|---|
-| courier_id | UUID | No | PK | Unique identifier for each courier |
-| full_name | VARCHAR | No | — | Full name of the courier |
-| phone_number | VARCHAR | Yes | — | Courier's phone number |
-| city | VARCHAR | No | — | City associated with the courier |
-| vehicle_type | VARCHAR | No | — | Type of vehicle used for deliveries |
-| created_at | TIMESTAMPTZ | No | — | Date and time the record was created |
+| courier_id | UUID | No | PK | Courier ID |
+| full_name | VARCHAR | No | — | Courier name |
+| phone_number | VARCHAR | Yes | — | Phone number |
+| city | VARCHAR | No | — | Courier city |
+| vehicle_type | VARCHAR | No | — | Delivery vehicle |
+| created_at | TIMESTAMPTZ | No | — | Creation timestamp |
 
-### 2.4 orders
+### d. orders
 
-Contains customer orders, order amounts and timestamps associated with the order lifecycle.
-
-**Grain:** One row per order.
+Grain: One row per order.
 
 | Column | Data type | Nullable | Key | Description |
 |---|---|---|---|---|
-| order_id | UUID | No | PK | Unique identifier for each order |
-| user_id | UUID | No | FK | Customer who placed the order |
-| restaurant_id | UUID | No | FK | Restaurant fulfilling the order |
-| delivery_latitude | NUMERIC | Yes | — | Latitude of the delivery location |
-| delivery_longitude | NUMERIC | Yes | — | Longitude of the delivery location |
-| courier_id | UUID | Yes | FK | Courier assigned to the order |
-| promo_code | VARCHAR | Yes | RK | Promotional code associated with the order |
-| order_status | VARCHAR | No | — | Current status of the order |
-| subtotal_amount | NUMERIC | No | — | Order amount before delivery fees and discounts |
-| delivery_fee | NUMERIC | No | — | Delivery charge associated with the order |
-| discount_amount | NUMERIC | No | — | Discount applied to the order |
-| total_amount | NUMERIC | No | — | Recorded total order amount |
-| placed_at | TIMESTAMPTZ | No | — | Date and time the order was placed |
-| preparing_at | TIMESTAMPTZ | Yes | — | Date and time food preparation started |
-| picked_up_at | TIMESTAMPTZ | Yes | — | Date and time the order was picked up |
-| delivered_at | TIMESTAMPTZ | Yes | — | Date and time the order was delivered |
-| cancelled_at | TIMESTAMPTZ | Yes | — | Date and time the order was cancelled |
-| updated_at | TIMESTAMPTZ | No | — | Date and time the record was last updated |
+| order_id | UUID | No | PK | Order ID |
+| user_id | UUID | No | FK | Customer ID |
+| restaurant_id | UUID | No | FK | Restaurant ID |
+| delivery_latitude | NUMERIC | Yes | — | Delivery latitude |
+| delivery_longitude | NUMERIC | Yes | — | Delivery longitude |
+| courier_id | UUID | Yes | FK | Assigned courier |
+| promo_code | VARCHAR | Yes | RK | Promotion code |
+| order_status | VARCHAR | No | — | Order status |
+| subtotal_amount | NUMERIC | No | — | Order subtotal |
+| delivery_fee | NUMERIC | No | — | Delivery charge |
+| discount_amount | NUMERIC | No | — | Applied discount |
+| total_amount | NUMERIC | No | — | Recorded order total |
+| placed_at | TIMESTAMPTZ | No | — | Order placement time |
+| preparing_at | TIMESTAMPTZ | Yes | — | Preparation start time |
+| picked_up_at | TIMESTAMPTZ | Yes | — | Pickup time |
+| delivered_at | TIMESTAMPTZ | Yes | — | Delivery time |
+| cancelled_at | TIMESTAMPTZ | Yes | — | Cancellation time |
+| updated_at | TIMESTAMPTZ | No | — | Last update |
 
-**Relationships:**
+### e. order_items
 
-- `user_id` references `users.user_id`.
-- `restaurant_id` references `restaurants.restaurant_id`.
-- `courier_id` references `couriers.courier_id`.
-- `promo_code` relates to `marketing_campaigns_promos.promo_code` after normalisation.
-
-**Observed order statuses:** placed, preparing, picked_up, delivered and cancelled.
-
-### 2.5 order_items
-
-Contains the individual items purchased within each order.
-
-**Grain:** One row per order item.
+Grain: One row per order item.
 
 | Column | Data type | Nullable | Key | Description |
 |---|---|---|---|---|
-| order_item_id | UUID | No | PK | Unique identifier for each order item |
-| order_id | UUID | No | FK | Order associated with the item |
-| item_name | VARCHAR | No | — | Name of the purchased item |
-| item_category | VARCHAR | Yes | — | Category of the purchased item |
-| quantity | INTEGER | No | — | Number of units purchased |
+| order_item_id | UUID | No | PK | Order item ID |
+| order_id | UUID | No | FK | Order ID |
+| item_name | VARCHAR | No | — | Item name |
+| item_category | VARCHAR | Yes | — | Item category |
+| quantity | INTEGER | No | — | Quantity purchased |
 | unit_price | NUMERIC | No | — | Price per unit |
-| line_total | NUMERIC | No | — | Recorded total amount for the order item |
-| created_at | TIMESTAMPTZ | No | — | Date and time the record was created |
+| line_total | NUMERIC | No | — | Recorded item total |
+| created_at | TIMESTAMPTZ | No | — | Creation timestamp |
 
-**Relationship:** `order_id` references `orders.order_id`.
+### f. payments
 
-### 2.6 payments
-
-Contains payment attempts associated with customer orders.
-
-**Grain:** One row per payment attempt.
+Grain: One row per payment attempt.
 
 | Column | Data type | Nullable | Key | Description |
 |---|---|---|---|---|
-| payment_id | UUID | No | PK | Unique identifier for each payment attempt |
-| order_id | UUID | No | FK | Order associated with the payment |
-| payment_method | VARCHAR | No | — | Method used to make the payment |
-| payment_status | VARCHAR | No | — | Status of the payment attempt |
-| amount | NUMERIC | No | — | Amount associated with the payment attempt |
-| currency | CHARACTER | No | — | Currency of the payment |
-| provider_txn_ref | VARCHAR | Yes | — | Transaction reference from the payment provider |
-| attempt_number | INTEGER | No | — | Sequence number of the payment attempt |
-| created_at | TIMESTAMPTZ | No | — | Date and time the payment record was created |
-| updated_at | TIMESTAMPTZ | No | — | Date and time the payment record was last updated |
-
-**Relationship:** `order_id` references `orders.order_id`.
-
-**Observed payment statuses:** succeeded and failed.
-
-An order can have more than one payment attempt.
+| payment_id | UUID | No | PK | Payment ID |
+| order_id | UUID | No | FK | Order ID |
+| payment_method | VARCHAR | No | — | Payment method |
+| payment_status | VARCHAR | No | — | Payment status |
+| amount | NUMERIC | No | — | Payment amount |
+| currency | CHARACTER | No | — | Payment currency |
+| provider_txn_ref | VARCHAR | Yes | — | Provider reference |
+| attempt_number | INTEGER | No | — | Payment attempt number |
+| created_at | TIMESTAMPTZ | No | — | Creation timestamp |
+| updated_at | TIMESTAMPTZ | No | — | Last update |
 
 ## 3. AWS S3
 
-**Source bucket:** `cde-capstone-project`
-
 **File format:** Parquet
 
-The data types documented below are based on the Parquet schemas inspected using PyArrow. The missing values column describes what was observed during profiling, not an enforced constraint.
+Both datasets are partitioned by year, month and day in their S3 object paths.
 
-### 3.1 app_events
+### a. app_events
 
-Contains customer interactions with the application.
+Grain: One row per application event.
 
-**Grain:** One row per recorded application event.
+| Column | Data type | Key | Description |
+|---|---|---|---|
+| event_id | large_string | CK | Event ID |
+| session_id | large_string | — | Session ID |
+| user_id | large_string | RK | Customer ID |
+| order_id | large_string | RK | Order ID |
+| restaurant_id | large_string | RK | Restaurant ID |
+| event_name | large_string | — | Event type |
+| event_timestamp | timestamp[us, UTC] | — | Event time |
+| ingested_at | timestamp[us, UTC] | — | Ingestion time |
+| promo_code | large_string | RK | Promotion code |
+| device_platform | large_string | — | Device platform |
+| app_version | large_string | — | Application version |
+| city | large_string | — | Event city |
+| event_properties | large_string | — | Additional JSON properties |
 
-| Column | Data type | Missing values observed | Key | Description |
-|---|---|---|---|---|
-| event_id | large_string | No | CK | Unique identifier for each application event |
-| session_id | large_string | No | — | Identifier grouping events within a session |
-| user_id | large_string | No | RK | User associated with the event |
-| order_id | large_string | Yes | RK | Order associated with the event, where applicable |
-| restaurant_id | large_string | Yes | RK | Restaurant associated with the event |
-| event_name | large_string | No | — | Type of application event |
-| event_timestamp | timestamp[us, UTC] | No | — | Date and time the event occurred |
-| ingested_at | timestamp[us, UTC] | No | — | Recorded date and time the event was ingested |
-| promo_code | large_string | Yes | RK | Promotional code associated with the event |
-| device_platform | large_string | No | — | Platform used to access the application |
-| app_version | large_string | No | — | Version of the application |
-| city | large_string | No | — | City associated with the event |
-| event_properties | large_string | No | — | Additional event information stored as JSON text |
+Missing values were observed in [order_id, restaurant_id and promo_code].
 
-**Observed event types:**
+### b. driver_gps_pings
 
-- app_opened
-- restaurant_viewed
-- item_added
-- checkout_started
-- order_placed
+Grain: One row per received GPS observation.
 
-**Relationships:**
+| Column | Data type | Key | Description |
+|---|---|---|---|
+| ping_id | large_string | CK* | GPS observation ID |
+| courier_id | large_string | RK | Courier ID |
+| order_id | large_string | RK | Order ID |
+| ping_timestamp | timestamp[us, UTC] | — | GPS observation time |
+| received_at | timestamp[us, UTC] | — | Received timestamp |
+| latitude | double | — | Location latitude |
+| longitude | double | — | Location longitude |
+| speed_kmh | double | — | Courier speed |
+| heading_deg | double | — | Movement direction |
+| accuracy_m | double | — | GPS accuracy |
+| courier_status | large_string | — | Courier status |
+| battery_pct | int64 | — | Battery percentage |
 
-- `user_id` relates to `users.user_id`.
-- `order_id` relates to `orders.order_id`.
-- `restaurant_id` relates to `restaurants.restaurant_id`.
-- `promo_code` relates to `marketing_campaigns_promos.promo_code` after normalisation.
+No missing values were observed.
 
-The event_properties field contains JSON objects with fields including cart_value and item_count.
-
-### 3.2 driver_gps_pings
-
-Contains location and movement information recorded during courier deliveries.
-
-**Grain:** One row per received GPS observation.
-
-| Column | Data type | Missing values observed | Key | Description |
-|---|---|---|---|---|
-| ping_id | large_string | No | CK* | Identifier for each GPS observation |
-| courier_id | large_string | No | RK | Courier associated with the GPS observation |
-| order_id | large_string | No | RK | Order associated with the GPS observation |
-| ping_timestamp | timestamp[us, UTC] | No | — | Date and time the GPS observation was recorded |
-| received_at | timestamp[us, UTC] | No | — | Date and time the GPS observation was received |
-| latitude | double | No | — | Latitude of the courier's location |
-| longitude | double | No | — | Longitude of the courier's location |
-| speed_kmh | double | No | — | Recorded courier speed in kilometres per hour |
-| heading_deg | double | No | — | Direction of movement in degrees |
-| accuracy_m | double | No | — | Reported GPS accuracy in metres |
-| courier_status | large_string | No | — | Courier status at the time of the observation |
-| battery_pct | int64 | No | — | Recorded device battery percentage |
-
-**Relationships:**
-
-- `courier_id` relates to `couriers.courier_id`.
-- `order_id` relates to `orders.order_id`.
-
-**Observed courier statuses:** delivering and delivered.
-
-*The ping_id column is a proposed key after deduplication. It is not unique in the raw source data because 832 identifiers occur twice.*
-
-### 3.3 S3 Partition Information
-
-Both Parquet datasets are organised using the following partition fields:
-
-| Partition field | Description |
-|---|---|
-| year | Year associated with the source partition |
-| month | Month associated with the source partition |
-| day | Day associated with the source partition |
-
-These fields are available in the S3 object paths and are not stored as columns within the individual Parquet files.
+*`ping_id` is a proposed key after deduplication.
 
 ## 4. Google Sheets
 
-The following data types were observed when reading the downloaded spreadsheet copies using Pandas.
+No missing values were observed in these four datasets.
 
-The spreadsheet datasets do not have database-enforced primary or foreign key constraints. Candidate and reference keys were identified during profiling and cross-source validation.
+### a support_refunds_disputes
 
-### 4.1 support_refunds_disputes
+Grain: One row per support ticket.
 
-Contains customer support tickets and refund requests.
+| Column | Data type | Key | Description |
+|---|---|---|---|
+| ticket_id | String | CK | Support ticket ID |
+| order_id | String | RK | Order ID |
+| reason | String | — | Refund reason |
+| refund_amount | Float64 | — | Refund amount |
+| status | String | — | Refund status |
+| created_at | Datetime | — | Ticket creation time |
 
-**Grain:** One row per support ticket.
+### b restaurant_commission_contracts
 
-| Column | Observed data type | Missing values observed | Key | Description |
-|---|---|---|---|---|
-| ticket_id | String | No | CK | Unique identifier for each support ticket |
-| order_id | String | No | RK | Order associated with the support ticket |
-| reason | String | No | — | Reason for the complaint or refund request |
-| refund_amount | Float64 | No | — | Refund amount recorded against the ticket |
-| status | String | No | — | Current status of the refund request |
-| created_at | Datetime | No | — | Date and time the support ticket was created |
+Grain: One row per restaurant contract version.
 
-**Observed reasons:** cold_food, wrong_order, missing_item and late_delivery.
+| Column | Data type | Key | Description |
+|---|---|---|---|
+| contract_id | String | CK | Contract ID |
+| restaurant_id | String | RK | Restaurant ID |
+| restaurant_name | String | — | Restaurant name |
+| commission_pct | Float64 | — | Commission percentage |
+| onboarding_fee | Int64 | — | Onboarding fee |
+| effective_from | Datetime | — | Contract start date |
+| effective_to | Datetime | — | Contract end date |
 
-**Observed statuses:** approved and pending.
+### c marketing_campaigns_promos
 
-**Relationship:** `order_id` relates to `orders.order_id`.
+Grain: One row per campaign promotion.
 
-During cross-source validation, 220 support ticket order identifiers could not be matched to the available orders.
+| Column | Data type | Key | Description |
+|---|---|---|---|
+| campaign_promo_id | String | CK | Campaign promotion ID |
+| campaign_name | String | — | Campaign name |
+| promo_code | String | CK | Promotion code |
+| discount_type | String | — | Percentage or fixed discount |
+| discount_value | Int64 | — | Discount value |
+| min_order_subtotal | Int64 | — | Minimum order subtotal |
+| start_date | Datetime | — | Promotion start date |
+| end_date | Datetime | — | Promotion end date |
+| target_city | String | — | Eligible cities |
 
-### 4.2 restaurant_commission_contracts
+### d courier_shifts_incentives
 
-Contains historical commission agreements between CDEBite and its restaurants.
+Grain: One row per courier shift.
 
-**Grain:** One row per restaurant contract version.
+| Column | Data type | Key | Description |
+|---|---|---|---|
+| shift_id | String | CK | Shift ID |
+| courier_id | String | RK | Courier ID |
+| city | String | — | Shift city |
+| vehicle_type | String | — | Delivery vehicle |
+| shift_start_ts | Datetime | — | Shift start time |
+| shift_end_ts | Datetime | — | Shift end time |
+| base_hourly_rate | Int64 | — | Hourly payment rate |
+| peak_bonus_per_order | Float64 | — | Peak-period order bonus |
 
-| Column | Observed data type | Missing values observed | Key | Description |
-|---|---|---|---|---|
-| contract_id | String | No | CK | Unique identifier for each contract record |
-| restaurant_id | String | No | RK | Restaurant associated with the contract |
-| restaurant_name | String | No | — | Name of the restaurant |
-| commission_pct | Float64 | No | — | Commission rate expressed as a percentage |
-| onboarding_fee | Int64 | No | — | Onboarding fee recorded in the contract |
-| effective_from | Datetime | No | — | Date the contract becomes effective |
-| effective_to | Datetime | No | — | Date the contract ceases to be effective |
+## 5. Data Relationships
 
-**Relationship:** `restaurant_id` relates to `restaurants.restaurant_id`.
+| Reference field | Related dataset |
+|---|---|
+| user_id | users |
+| restaurant_id | restaurants |
+| courier_id | couriers |
+| order_id | orders |
+| promo_code | marketing_campaigns_promos |
 
-Each restaurant has two contract versions. The applicable commission rate depends on the relevant contract period.
 
-### 4.3 marketing_campaigns_promos
+## 6. Data Quality and Considerations
 
-Contains marketing campaigns and promotional discount information.
-
-**Grain:** One row per campaign promotion.
-
-| Column | Observed data type | Missing values observed | Key | Description |
-|---|---|---|---|---|
-| campaign_promo_id | String | No | CK | Unique identifier for each campaign promotion |
-| campaign_name | String | No | — | Name of the marketing campaign |
-| promo_code | String | No | CK | Promotional code associated with the campaign |
-| discount_type | String | No | — | Type of discount offered |
-| discount_value | Int64 | No | — | Discount value based on the discount type |
-| min_order_subtotal | Int64 | No | — | Minimum order subtotal required for the promotion |
-| start_date | Datetime | No | — | Start date of the promotion |
-| end_date | Datetime | No | — | End date of the promotion |
-| target_city | String | No | — | City or group of cities eligible for the promotion |
-
-**Observed discount types:** percentage and fixed_amount.
-
-The discount_value field represents either a percentage or a fixed monetary amount, depending on the discount_type.
-
-The promo_code column is used to relate campaign records to orders and application events. Its values require consistent capitalisation before joining.
-
-### 4.4 courier_shifts_incentives
-
-Contains courier working hours, hourly rates and delivery incentives.
-
-**Grain:** One row per courier shift.
-
-| Column | Observed data type | Missing values observed | Key | Description |
-|---|---|---|---|---|
-| shift_id | String | No | CK | Unique identifier for each courier shift |
-| courier_id | String | No | RK | Courier assigned to the shift |
-| city | String | No | — | City associated with the shift |
-| vehicle_type | String | No | — | Vehicle type associated with the courier shift |
-| shift_start_ts | Datetime | No | — | Date and time the shift started |
-| shift_end_ts | Datetime | No | — | Date and time the shift ended |
-| base_hourly_rate | Int64 | No | — | Base payment rate per working hour |
-| peak_bonus_per_order | Float64 | No | — | Bonus amount per qualifying peak-period order |
-
-**Relationship:** `courier_id` relates to `couriers.courier_id`.
-
-Some shifts extend beyond midnight. Shift duration should therefore be calculated using both the date and time.
-
-## 5. General Notes
-
-- PostgreSQL primary and foreign keys are based on the constraints identified during source profiling.
-- Candidate and reference keys in S3 and Google Sheets are based on observed data and cross-source validation.
-- PostgreSQL timestamps use TIMESTAMPTZ, while S3 event timestamps are stored in UTC.
-- Spreadsheet timestamps do not explicitly identify their timezone.
-- Spreadsheet fields representing contract and campaign dates will be treated as dates during transformation.
-- The currency of spreadsheet monetary values requires confirmation.
-- Customer names, email addresses, phone numbers and location information should be handled as sensitive data.
-- The documented data types represent the source structures and may be standardised when loading and transforming the data in Snowflake.
+- 832 GPS identifiers occur twice in the source data.
+- 220 support ticket order IDs do not match available orders.
+- Orders can have multiple payment attempts.
+- Restaurant commission rates depend on contract effective dates.
+- Promotion codes require consistent capitalisation before joining.
+- Courier shifts may extend beyond midnight.
+- S3 timestamps use UTC, while spreadsheet timestamps have no explicit timezone.
+- Spreadsheet monetary currencies require confirmation.
+- Source data types may be standardised during transformations.
