@@ -262,6 +262,20 @@ Sensitive credentials must be configured separately and should not be committed 
 
 The CDEBite data platform integrates multiple data sources into a centralised warehouse, automates data processing and provides reliable analytical models to support business decision-making.
 
+## References
+
+The following official documentation was consulted during the development of this project:
+
+- [Apache Airflow](https://www.astronomer.io/docs/airflow/airflow-context)
+- [Xcom](https://www.astronomer.io/docs/airflow/airflow-passing-data-between-tasks)
+- [Snowflake](https://docs.snowflake.com/en/sql-reference/sql/create-stage)
+- [dtb](https://docs.getdbt.com/docs/build/data-tests?utm_source=chatgpt.com&version=2)
+- [dbt](https://docs.getdbt.com/docs/local/profiles.yml)
+- [Terraform](https://registry.terraform.io/namespaces/hashicorp)
+- [AWS Boto3](https://boto3.amazonaws.com/v1/documentation/api/latest/index.html)
+- [GitHub Actions](https://docs.github.com/en/actions/get-started/understand-github-actions)
+- [Ruff](https://docs.astral.sh/ruff/)
+
 ## Author
 
 Chidinma Okeh
