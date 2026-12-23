@@ -27,7 +27,6 @@ RUN chmod -R g+rwX \
     /opt/airflow/dbt_venv/lib/python3.12/site-packages/elementary/monitor/dbt_project
 
 COPY sql/ sql/
-COPY validation/ validation/
 
 ENV PYTHONPATH=/opt/airflow
 
