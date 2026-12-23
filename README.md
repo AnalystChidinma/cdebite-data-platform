@@ -71,21 +71,6 @@ The PostgreSQL source database consists of six relational tables, with orders se
 
 A customer can place multiple orders, a restaurant can fulfil multiple orders, and a courier can deliver multiple orders. Each order can contain multiple items and have multiple payment attempts. An order may also exist without an assigned courier.
 
-### Cross-Source Relationships
-
-The AWS S3 and Google Sheets datasets are linked to the transactional data using common identifiers.
-
-| Dataset | Related tables | Join columns |
-|---|---|---|
-| app_events | users, orders, restaurants | user_id, order_id, restaurant_id |
-| driver_gps_pings | couriers, orders | courier_id, order_id |
-| support_refunds_disputes | orders | order_id |
-| restaurant_commission_contracts | restaurants | restaurant_id |
-| marketing_campaigns_promos | orders, app_events | promo_code |
-| courier_shifts_incentives | couriers | courier_id |
-
-These cross-source relationships support data integration and analytical modelling in Snowflake.
-
 Additional source documentation:
 
 - [Source Profiling Notes](docs/source_profiling.md)
@@ -269,7 +254,7 @@ The following official documentation was consulted during the development of thi
 - [Apache Airflow](https://www.astronomer.io/docs/airflow/airflow-context)
 - [Xcom](https://www.astronomer.io/docs/airflow/airflow-passing-data-between-tasks)
 - [Snowflake](https://docs.snowflake.com/en/sql-reference/sql/create-stage)
-- [dtb](https://docs.getdbt.com/docs/build/data-tests?utm_source=chatgpt.com&version=2)
+- [dbt](https://docs.getdbt.com/docs/build/data-tests?utm_source=chatgpt.com&version=2)
 - [dbt](https://docs.getdbt.com/docs/local/profiles.yml)
 - [Terraform](https://registry.terraform.io/namespaces/hashicorp)
 - [AWS Boto3](https://boto3.amazonaws.com/v1/documentation/api/latest/index.html)
