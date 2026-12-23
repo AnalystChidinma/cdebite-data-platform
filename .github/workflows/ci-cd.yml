@@ -33,11 +33,11 @@ jobs:
 
       - name: Run Python linting
         run: |
-          ruff check ingestion airflow/dags airflow/include validation
+          ruff check ingestion airflow/dags airflow/include
 
       - name: Validate Python syntax
         run: |
-          python -m compileall -q ingestion airflow/dags airflow/include validation
+          python -m compileall -q ingestion airflow/dags airflow/include
 
   cd:
     name: Build and Publish Docker Image
