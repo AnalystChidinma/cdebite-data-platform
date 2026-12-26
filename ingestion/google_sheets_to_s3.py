@@ -6,11 +6,7 @@ import gspread
 import pandas as pd
 from google.oauth2.service_account import Credentials
 
-from ingestion.utils.aws_utils import (
-    get_ssm_json_parameter,
-    upload_parquet_to_s3,
-)
-
+from ingestion.utils.aws_utils import get_ssm_json_parameter, upload_parquet_to_s3
 
 # Create a logger to track activities and errors.
 logger = logging.getLogger(__name__)

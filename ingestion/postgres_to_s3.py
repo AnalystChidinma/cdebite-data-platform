@@ -7,11 +7,7 @@ import boto3
 import pandas as pd
 import psycopg2
 
-from ingestion.utils.aws_utils import (
-    get_ssm_json_parameter,
-    upload_parquet_to_s3,
-)
-
+from ingestion.utils.aws_utils import get_ssm_json_parameter, upload_parquet_to_s3
 
 logger = logging.getLogger(__name__)
 

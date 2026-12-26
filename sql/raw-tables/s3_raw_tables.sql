@@ -4,41 +4,41 @@ USE SCHEMA RAW;
 
 
 CREATE TABLE IF NOT EXISTS CDEBITE_DB.RAW.APP_EVENTS (
-    event_id         VARCHAR,
-    session_id       VARCHAR,
-    user_id          VARCHAR,
-    order_id         VARCHAR,
-    restaurant_id    VARCHAR,
-    event_name       VARCHAR,
-    event_timestamp  TIMESTAMP_TZ,
-    ingested_at      TIMESTAMP_TZ,
-    promo_code       VARCHAR,
-    device_platform  VARCHAR,
-    app_version      VARCHAR,
-    city             VARCHAR,
-    event_properties VARCHAR,
+    EVENT_ID VARCHAR,
+    SESSION_ID VARCHAR,
+    USER_ID VARCHAR,
+    ORDER_ID VARCHAR,
+    RESTAURANT_ID VARCHAR,
+    EVENT_NAME VARCHAR,
+    EVENT_TIMESTAMP TIMESTAMP_TZ,
+    INGESTED_AT TIMESTAMP_TZ,
+    PROMO_CODE VARCHAR,
+    DEVICE_PLATFORM VARCHAR,
+    APP_VERSION VARCHAR,
+    CITY VARCHAR,
+    EVENT_PROPERTIES VARCHAR,
 
-    _ingested_at     TIMESTAMP_LTZ,
-    _source_file     VARCHAR,
-    _batch_id        VARCHAR
+    _INGESTED_AT TIMESTAMP_LTZ,
+    _SOURCE_FILE VARCHAR,
+    _BATCH_ID VARCHAR
 );
 
 
 CREATE TABLE IF NOT EXISTS CDEBITE_DB.RAW.DRIVER_GPS_PINGS (
-    ping_id         VARCHAR,
-    courier_id      VARCHAR,
-    order_id        VARCHAR,
-    ping_timestamp  TIMESTAMP_TZ,
-    received_at     TIMESTAMP_TZ,
-    latitude        FLOAT,
-    longitude       FLOAT,
-    speed_kmh       FLOAT,
-    heading_deg     FLOAT,
-    accuracy_m      FLOAT,
-    courier_status  VARCHAR,
-    battery_pct     NUMBER(19,0),
+    PING_ID VARCHAR,
+    COURIER_ID VARCHAR,
+    ORDER_ID VARCHAR,
+    PING_TIMESTAMP TIMESTAMP_TZ,
+    RECEIVED_AT TIMESTAMP_TZ,
+    LATITUDE FLOAT,
+    LONGITUDE FLOAT,
+    SPEED_KMH FLOAT,
+    HEADING_DEG FLOAT,
+    ACCURACY_M FLOAT,
+    COURIER_STATUS VARCHAR,
+    BATTERY_PCT NUMBER(19, 0),
 
-    _ingested_at    TIMESTAMP_LTZ,
-    _source_file    VARCHAR,
-    _batch_id       VARCHAR
+    _INGESTED_AT TIMESTAMP_LTZ,
+    _SOURCE_FILE VARCHAR,
+    _BATCH_ID VARCHAR
 );
