@@ -38,3 +38,6 @@ variable "pgp_public_key" {
 
 }
 
+variable "snowflake_terraform_private_key_path" {
+  default     = "~/.snowflake/cdebite_terraform.p8"
+}

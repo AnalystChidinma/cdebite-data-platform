@@ -23,5 +23,5 @@ provider "snowflake" {
   user              = "CDEBITE_TERRAFORM"
   role              = "CDEBITE_TERRAFORM_ROLE"
   authenticator     = "SNOWFLAKE_JWT"
-  private_key       = file(pathexpand("~/.snowflake/cdebite_terraform.p8"))
+  private_key = file(pathexpand(var.snowflake_terraform_private_key_path))
 }
