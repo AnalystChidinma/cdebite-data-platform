@@ -4,63 +4,62 @@ USE SCHEMA RAW;
 
 
 CREATE TABLE IF NOT EXISTS CDEBITE_DB.RAW.SUPPORT_REFUNDS_DISPUTES (
-    ticket_id       VARCHAR,
-    order_id        VARCHAR,
-    reason          VARCHAR,
-    refund_amount   FLOAT,
-    status          VARCHAR,
-    created_at      TIMESTAMP_NTZ,
+    TICKET_ID VARCHAR,
+    ORDER_ID VARCHAR,
+    REASON VARCHAR,
+    REFUND_AMOUNT FLOAT,
+    STATUS VARCHAR,
+    CREATED_AT TIMESTAMP_NTZ,
 
-    _ingested_at    TIMESTAMP_LTZ,
-    _source_file    VARCHAR,
-    _batch_id       VARCHAR
+    _INGESTED_AT TIMESTAMP_LTZ,
+    _SOURCE_FILE VARCHAR,
+    _BATCH_ID VARCHAR
 );
 
 
 CREATE TABLE IF NOT EXISTS CDEBITE_DB.RAW.RESTAURANT_COMMISSION_CONTRACTS (
-    contract_id      VARCHAR,
-    restaurant_id    VARCHAR,
-    restaurant_name  VARCHAR,
-    commission_pct   FLOAT,
-    onboarding_fee   NUMBER(19,0),
-    effective_from   TIMESTAMP_NTZ,
-    effective_to     TIMESTAMP_NTZ,
+    CONTRACT_ID VARCHAR,
+    RESTAURANT_ID VARCHAR,
+    RESTAURANT_NAME VARCHAR,
+    COMMISSION_PCT FLOAT,
+    ONBOARDING_FEE NUMBER(19, 0),
+    EFFECTIVE_FROM TIMESTAMP_NTZ,
+    EFFECTIVE_TO TIMESTAMP_NTZ,
 
-    _ingested_at     TIMESTAMP_LTZ,
-    _source_file     VARCHAR,
-    _batch_id        VARCHAR
+    _INGESTED_AT TIMESTAMP_LTZ,
+    _SOURCE_FILE VARCHAR,
+    _BATCH_ID VARCHAR
 );
 
 
-
 CREATE TABLE IF NOT EXISTS CDEBITE_DB.RAW.MARKETING_CAMPAIGNS_PROMOS (
-    campaign_promo_id   VARCHAR,
-    campaign_name       VARCHAR,
-    promo_code          VARCHAR,
-    discount_type       VARCHAR,
-    discount_value      NUMBER(19,0),
-    min_order_subtotal  NUMBER(19,0),
-    start_date          TIMESTAMP_NTZ,
-    end_date            TIMESTAMP_NTZ,
-    target_city         VARCHAR,
+    CAMPAIGN_PROMO_ID VARCHAR,
+    CAMPAIGN_NAME VARCHAR,
+    PROMO_CODE VARCHAR,
+    DISCOUNT_TYPE VARCHAR,
+    DISCOUNT_VALUE NUMBER(19, 0),
+    MIN_ORDER_SUBTOTAL NUMBER(19, 0),
+    START_DATE TIMESTAMP_NTZ,
+    END_DATE TIMESTAMP_NTZ,
+    TARGET_CITY VARCHAR,
 
-    _ingested_at        TIMESTAMP_LTZ,
-    _source_file        VARCHAR,
-    _batch_id           VARCHAR
+    _INGESTED_AT TIMESTAMP_LTZ,
+    _SOURCE_FILE VARCHAR,
+    _BATCH_ID VARCHAR
 );
 
 
 CREATE TABLE IF NOT EXISTS CDEBITE_DB.RAW.COURIER_SHIFTS_INCENTIVES (
-    shift_id              VARCHAR,
-    courier_id            VARCHAR,
-    city                  VARCHAR,
-    vehicle_type          VARCHAR,
-    shift_start_ts        TIMESTAMP_NTZ,
-    shift_end_ts          TIMESTAMP_NTZ,
-    base_hourly_rate      NUMBER(19,0),
-    peak_bonus_per_order  FLOAT,
+    SHIFT_ID VARCHAR,
+    COURIER_ID VARCHAR,
+    CITY VARCHAR,
+    VEHICLE_TYPE VARCHAR,
+    SHIFT_START_TS TIMESTAMP_NTZ,
+    SHIFT_END_TS TIMESTAMP_NTZ,
+    BASE_HOURLY_RATE NUMBER(19, 0),
+    PEAK_BONUS_PER_ORDER FLOAT,
 
-    _ingested_at          TIMESTAMP_LTZ,
-    _source_file          VARCHAR,
-    _batch_id             VARCHAR
+    _INGESTED_AT TIMESTAMP_LTZ,
+    _SOURCE_FILE VARCHAR,
+    _BATCH_ID VARCHAR
 );
