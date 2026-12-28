@@ -1,3 +1,12 @@
+"""CDEBite Daily ELT Pipeline DAG.
+
+Orchestrates the end-to-end daily data workflow at 02:00 Europe/Lisbon:
+1. Extracts data from PostgreSQL, Google Sheets, and source S3 into S3 raw storage.
+2. Loads raw Parquet files into Snowflake RAW tables.
+3. Builds and tests staging, intermediate, and analytical models via dbt.
+4. Generates a 90-day Elementary data quality and observability report.
+5. Sends an email notification upon pipeline completion or individual task failure.
+"""
 
 from datetime import timedelta
 
@@ -19,6 +28,8 @@ from include.pipeline_tasks import (
     run_dbt_build,
 )
 
+# Default task configuration applied to every operator in the DAG.
+# Individual task failures trigger `notify_failure` after 3 exponential-backoff retries.
 default_args = {
     "owner": "data_engineering",
     "retries": 3,
@@ -48,7 +59,7 @@ with DAG(
         task_id="start_pipeline",
     )
 
-    # Source data ingestion
+    # Extract data from upstream sources into the S3 raw layer
     with TaskGroup(
         group_id="ingestion",
         tooltip="Extract source data into the S3 raw layer",
@@ -72,7 +83,7 @@ with DAG(
             do_xcom_push=False,
         )
 
-    # Snowflake data loading
+     # Load raw S3 Parquet files into Snowflake RAW tables
     with TaskGroup(
         group_id="loading",
         tooltip="Load S3 Parquet files into Snowflake RAW",
@@ -95,12 +106,12 @@ with DAG(
             python_callable=load_source_s3,
             do_xcom_push=False,
         )
-
+   # Ensuring all RAW tables are populated before dbt runs
     loading_complete = EmptyOperator(
         task_id="loading_complete",
     )
 
-    # dbt transformation and testing
+    # Transform RAW tables into analytical models and execute dbt tests
     with TaskGroup(
         group_id="transformation",
         tooltip="Transform and test data using dbt",
@@ -112,7 +123,7 @@ with DAG(
             do_xcom_push=False,
         )
 
-    # Elementary data quality reporting
+    # Generate the Elementary HTML observability and test-results report
     with TaskGroup(
         group_id="data_quality",
         tooltip="Generate Elementary data quality report",
@@ -124,7 +135,7 @@ with DAG(
             do_xcom_push=False,
         )
 
-    # Success notification
+    # Send a single DAG-level completion email once all stages succeed
     send_success_notification = EmailOperator(
         task_id="send_success_notification",
         conn_id="smtp_default",
@@ -158,7 +169,7 @@ with DAG(
         task_id="end_pipeline",
     )
 
-    # Task dependencies
+   
     (
         start
         >> ingestion
