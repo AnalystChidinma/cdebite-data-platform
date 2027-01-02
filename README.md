@@ -42,6 +42,7 @@ dbt Core is used for data transformation, modelling and testing, while Apache Ai
 | GitHub Actions | CI/CD automation |
 | Docker Hub | Container image registry |
 | Ruff | Python code linting |
+| SQLFluff | Snowflake SQL linting |
 
 ## Data Sources
 
@@ -74,8 +75,7 @@ A customer can place multiple orders, a restaurant can fulfil multiple orders, a
 Additional source documentation:
 
 - [Source Profiling Notes](docs/source_profiling.md)
-- [Data Dictionary](docs/data_dicttionary.md)
-
+- [Data Dictionary](docs/data_dictionary.md)
 ## Infrastructure and Security
 
 Terraform is used to provision and manage AWS and Snowflake infrastructure.
@@ -140,6 +140,14 @@ A total of 28 business models were developed.
 | fct_customer_orders | Analyse customer purchasing behaviour |
 | fct_app_sessions | Analyse application interactions and funnel progression |
 
+### dbt Data Lineage
+
+The dbt lineage graph illustrates the dependencies between the following:
+
+source datasets, staging models, intermediate models, dimension tables, fact tables and data tests.
+
+![dbt Lineage Graph](docs/dbt_lineage.png)
+
 ## Workflow Orchestration
 
 Apache Airflow runs locally in Docker and orchestrates the pipeline.
@@ -157,13 +165,15 @@ The pipeline is scheduled to run daily at 2:00 AM, Lisbon time.
 
 Airflow is configured with task retries, exponential backoff and and email notifications for pipeline success and task failures.
 
-### Successful Pipeline Execution
+### Pipeline Execution and Failure Handling
 
-The end-to-end pipeline was successfully executed in Airflow,
-covering data ingestion, Snowflake loading, dbt transformations,
-data quality reporting and success notification.
+The pipeline was tested to demonstrate successful execution and failure handling across the end-to-end workflow.
+
+#### Failed Pipeline Execution
 
 ![Failed Airflow Run](docs/failed_pipeline.png)
+
+#### Successful Pipeline Execution
 
 ![Sucessful Airflow Run](docs/successful_pipeline.png)
 
@@ -186,14 +196,26 @@ The warnings relate to 220 support refund records that could not be matched to e
 
 Elementary generates a report for monitoring data quality and test results.
 
+### Elementary Data Quality Dashboard
+
+Elementary provides visibility into dbt test results, data quality warnings and model performance.
+
+The report generated on December 22, 2026, in the development environment recorded 137 passed tests, 2 warnings and no failed tests.
+
+![Elementary Dashboard](docs/elementary_dashboard.png)
+
 ## CI/CD
 
 GitHub Actions automates code validation and Docker image delivery.
 
 ### Continuous Integration
 
+### Continuous Integration
+
 - Python linting using Ruff.
 - Python syntax validation.
+- Snowflake SQL linting using SQLFluff.
+- Terraform formatting and configuration validation.
 - Docker image build validation.
 
 ### Continuous Delivery
@@ -233,9 +255,14 @@ Sensitive credentials must be configured separately and should not be committed 
 
 ## Project Limitations
 
-- Some support refund records cannot be matched to existing orders limiting the refund reconcilation.
+- Some support refund records cannot be matched to existing orders, limiting refund reconciliation.
+
 - Courier shift coverage is incomplete, limiting profitability estimates for some delivered orders.
+
 - Profitability calculations are estimates based on available revenue and cost information.
+
+- File-based S3 ingestion detects new files but does not detect changes to existing files with the same object key.
+
 - Airflow runs locally and requires the host machine and Docker services to remain available for scheduled execution.
 
 ## Future Improvements
